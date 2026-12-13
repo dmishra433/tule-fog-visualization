@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How tule fog forms</title>
+<meta name="claude:search" content="An interactive cross-section of California's Central Valley that steps through how tule fog forms, from a winter storm to fog trapped under a warm inversion layer and finally cleared by the next storm. Buttons and a play control move through seven stages, with a temperature-versus-height graph beside the picture. Like a weather science explainer or animated diagram.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1f2b35;--panel:#273744;--ink:#eef2f4;--mute:#a9b8c3;--cold:#8fd3ff;--warm:#ff8a5c;--fog:#e9eef2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:24px 16px 40px}
+h1{font:800 clamp(32px,5vw,50px)/1.05 Archivo,sans-serif;margin:0 0 8px}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 20px}
+.stage{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.pic{background:#0f1820;border-radius:12px;overflow:hidden}
+#scene{display:block;width:100%;height:auto}
+.side{background:var(--panel);border-radius:12px;padding:18px}
+.side h2{font:800 24px/1.15 Archivo,sans-serif;margin:0 0 6px}
+.side .n{color:var(--cold);font-weight:600;font-size:14px}
+.side p{margin:8px 0 14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #47596a;background:var(--panel);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--cold)}
+button:focus-visible{outline:3px solid var(--cold);outline-offset:2px}
+button[aria-current=step]{background:var(--cold);color:#0f1820;border-color:var(--cold)}
+.dots button{min-width:44px;padding:0}
+#play{background:var(--warm);color:#1a1209;border-color:var(--warm)}
+.chart h3{font:600 14px Inter,sans-serif;color:var(--mute);margin:0 0 4px}
+#prof{display:block;width:100%;height:auto}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+.note a{color:var(--cold)}
+svg text{font-family:Inter,sans-serif}
+.t{transition:opacity 1.2s,transform 2s}
+@keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(-20px,60px)}}
+@keyframes rise{from{transform:translateY(10px);opacity:0}50%{opacity:1}to{transform:translateY(-30px);opacity:0}}
+@keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes slide{from{opacity:0;transform:translate(0,0)}40%{opacity:1}to{opacity:0;transform:translate(var(--dx),40px)}}
+.rain line{animation:fall .7s linear infinite}
+.heat path{animation:rise 2.4s ease-in infinite}
+.wind{animation:drift 1.6s ease-in-out infinite alternate}
+.drain path{animation:slide 3s ease-in infinite}
+.fogl{animation:drift 9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>How tule fog fills California's Central Valley</h1>
+<p class="lede">Tule fog isn't warm and cold air mixing. It's the valley floor cooling on long, clear winter nights, with the mountains on either side holding the cold, foggy air in like water in a bowl.</p>
+
+<div class="ctrl">
+  <button id="prev" aria-label="Previous stage">Back</button>
+  <button id="play">Play</button>
+  <button id="next" aria-label="Next stage">Next</button>
+  <span class="dots" id="dots" style="display:flex;flex-wrap:wrap;gap:6px"></span>
+</div>
+
+<div class="stage">
+  <div class="pic">
+  <svg id="scene" viewBox="0 0 1000 440" role="img" aria-label="Cross-section of the Central Valley">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop id="s1" offset="0"/><stop id="s2" offset="1"/></linearGradient>
+      <filter id="blur" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <linearGradient id="lidg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c" stop-opacity="0"/><stop offset=".5" stop-color="#ff8a5c" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a5c" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1000" height="440" fill="url(#sky)"/>
+    <g id="stars" class="t" fill="#fff">
+      <circle cx="120" cy="40" r="1.4"/><circle cx="260" cy="70" r="1"/><circle cx="420" cy="30" r="1.6"/><circle cx="560" cy="80" r="1"/><circle cx="700" cy="40" r="1.3"/><circle cx="860" cy="30" r="1"/><circle cx="340" cy="120" r="1"/><circle cx="620" cy="140" r="1.2"/>
+    </g>
+    <circle id="sun" class="t" cx="520" cy="70" r="30" fill="#ffd27a"/>
+    <circle id="moon" class="t" cx="760" cy="60" r="18" fill="#e8edf2"/>
+    <g id="clouds" class="t" fill="#5b6b78">
+      <ellipse cx="200" cy="60" rx="140" ry="40"/><ellipse cx="420" cy="50" rx="170" ry="45"/><ellipse cx="660" cy="65" rx="150" ry="40"/><ellipse cx="860" cy="55" rx="130" ry="38"/>
+    </g>
+    <g id="rain" class="t rain" stroke="#9fc4dd" stroke-width="2" opacity="0"></g>
+    <rect id="lid" class="t" x="0" y="236" width="1000" height="50" fill="url(#lidg)"/>
+    <text id="lidt" class="t" x="500" y="246" text-anchor="middle" fill="#ffb08f" font-size="15" font-weight="600">Warm air lid (inversion)</text>
+    <g id="fogg" class="t">
+      <g class="fogl"><rect x="150" y="285" width="700" height="140" fill="#e9eef2" filter="url(#blur)"/></g>
+    </g>
+    <g id="heat" class="t heat" stroke="#ffb08f" stroke-width="2.5" fill="none" stroke-linecap="round"></g>
+    <g id="drain" class="t drain" stroke="#8fd3ff" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M215 225 q15 30 50 60" style="--dx:30px"/><path d="M240 250 q15 25 45 45" style="--dx:30px;animation-delay:1s"/>
+      <path d="M860 160 q-30 60 -90 110" style="--dx:-30px"/><path d="M820 210 q-25 40 -70 75" style="--dx:-30px;animation-delay:1.4s"/>
+    </g>
+    <!-- terrain -->
+    <path d="M0 360 L90 360 L130 310 L170 250 L205 215 L235 240 L270 300 L310 345 L690 345 L740 300 L800 220 L860 140 L905 85 L930 95 L960 150 L1000 190 L1000 440 L0 440Z" fill="#3c4a3a"/>
+    <path d="M310 345 L690 345 L700 352 L300 352Z" fill="#6b5f45"/>
+    <rect x="0" y="360" width="90" height="80" fill="#2c4a63"/>
+    <path d="M880 110 L905 85 L930 95 L918 108 L900 100Z" fill="#f2f5f7"/>
+    <g id="wind" class="t" opacity="0" stroke="#d7e3ea" stroke-width="3" fill="none" stroke-linecap="round">
+      <g class="wind"><path d="M120 200 h120 q20 0 20 -14"/><path d="M330 260 h170 q20 0 20 14"/><path d="M560 230 h150 q20 0 20 -14"/></g>
+    </g>
+    <g fill="#eef2f4" font-size="14" font-weight="600">
+      <text x="45" y="400" text-anchor="middle">Pacific</text>
+      <text x="205" y="200" text-anchor="middle">Coast Ranges</text>
+      <text x="500" y="378" text-anchor="middle" fill="#f4e7c9">Valley floor (near sea level)</text>
+      <text x="905" y="72" text-anchor="middle">Sierra Nevada</text>
+    </g>
+    <text x="990" y="430" text-anchor="end" fill="#a9b8c3" font-size="11">West to east, about 120 miles. Height exaggerated.</text>
+  </svg>
+  </div>
+
+  <div class="side">
+    <div class="n" id="num"></div>
+    <h2 id="ttl"></h2>
+    <p id="txt"></p>
+    <div class="chart">
+      <h3>Air temperature by height (illustrative)</h3>
+      <svg id="prof" viewBox="0 0 300 220" role="img" aria-label="Temperature profile"></svg>
+    </div>
+  </div>
+</div>
+
+<p class="note">Temperatures are typical illustrative values, not measurements. Science and sources: <a href="https://claude.ai/artifact/C6pro5NEDg8gQuRaZ581ca">How tule fog forms in the Central Valley</a>.</p>
+</main>
+
+<script>
+{
+const S=[
+ {t:'A winter storm soaks the valley',x:'Rain falls across the valley and the mountains. Afterward the soil is wet, and evaporation keeps the air near the ground very humid. This moisture is the raw material for fog.',sky:['#4a5866','#7d8b96'],sun:0,moon:0,stars:0,clouds:1,rain:1,heat:0,drain:0,fog:0,top:0,lid:0,wind:1,p:[52,49,46,43]},
+ {t:'Skies clear at sunset',x:'High pressure moves in behind the storm. With no clouds to act as a blanket and almost no wind, the damp ground starts losing its heat straight up into space.',sky:['#2d3f5c','#d98a6a'],sun:0,moon:0,stars:.4,clouds:0,rain:0,heat:1,drain:0,fog:0,top:0,lid:0,wind:0,p:[48,46,44,42]},
+ {t:'Cold air pools on the valley floor',x:'Winter nights run 14 hours or more. Air touching the cooling ground gets cold and heavy, slides down the mountain slopes, and collects on the valley floor. Now the air near the ground is colder than the air above it: an inversion.',sky:['#0b1424','#1d2f48'],sun:0,moon:1,stars:1,clouds:0,rain:0,heat:1,drain:1,fog:0,top:0,lid:.6,wind:0,p:[38,45,50,47]},
+ {t:'Fog forms and thickens upward',x:'The coldest air near the ground drops to its dew point, so its water vapor condenses into tiny droplets on dust and pollution particles. As cooling spreads higher through the night, the fog layer grows deeper.',sky:['#0b1424','#1d2f48'],sun:0,moon:1,stars:1,clouds:0,rain:0,heat:.5,drain:1,fog:.7,top:40,lid:.8,wind:0,p:[36,40,50,47]},
+ {t:'Trapped under the warm lid',x:'The fog fills the valley up to roughly 1,000 to 2,000 feet. Warmer air above acts as a lid, and the Coast Ranges and Sierra Nevada form the walls. Above the fog, the mountaintops can sit in clear, mild air.',sky:['#16243a','#3a5270'],sun:0,moon:1,stars:.7,clouds:0,rain:0,heat:0,drain:0,fog:1,top:0,lid:1,wind:0,p:[37,38,52,48]},
+ {t:'The weak winter sun can\'t clear it',x:'The low December sun warms the top of the fog only a little. It may thin into gray haze by afternoon, but the lid holds, and the fog thickens again after sunset. This cycle can repeat for days or even weeks.',sky:['#7fa6c9','#cfe0ec'],sun:1,moon:0,stars:0,clouds:0,rain:0,heat:0,drain:0,fog:.75,top:15,lid:1,wind:0,p:[41,40,52,48]},
+ {t:'A new storm sweeps it away',x:'Eventually a new weather system brings wind and stirring. The mixing breaks the inversion, and the fog is carried off. If the storm leaves the ground wet and is followed by clear, calm nights, the whole cycle starts again.',sky:['#4a5866','#7d8b96'],sun:0,moon:0,stars:0,clouds:1,rain:.6,heat:0,drain:0,fog:0,top:60,lid:0,wind:1,p:[52,49,46,43]}
+];
+const $=id=>document.getElementById(id);
+const rain=$('rain');
+rain.innerHTML=Array.from({length:70},(_,i)=>{const x=(i*53)%1000,y=60+(i*37)%300;return `<line x1="${x}" y1="${y}" x2="${x-6}" y2="${y+16}" style="animation-delay:${(i%7)/10}s"/>`}).join('');
+$('heat').innerHTML=[340,400,460,540,600,660].map((x,i)=>`<path d="M${x} 335 v-26 m-6 8 l6 -8 l6 8" style="animation-delay:${i*.4}s"/>`).join('');
+$('dots').innerHTML=S.map((s,i)=>`<button data-i="${i}" aria-label="Stage ${i+1}: ${s.t}">${i+1}</button>`).join('');
+let cur=0,timer=null;
+const op=(id,v)=>$(id).style.opacity=v;
+function prof(p,fogTop){
+  const W=300,H=220,L=36,B=190,T=10,R=290;
+  const xs=t=>L+(t-30)/(60-30)*(R-L), ys=h=>B-h/3000*(B-T);
+  const hs=[0,1000,2000,3000];
+  let g='';
+  if(fogTop)g+=`<rect x="${L}" y="${ys(fogTop)}" width="${R-L}" height="${B-ys(fogTop)}" fill="#e9eef2" opacity=".18"/><text x="${R-4}" y="${B-6}" text-anchor="end" fill="#e9eef2" font-size="11">fog</text>`;
+  hs.forEach(h=>g+=`<line x1="${L}" x2="${R}" y1="${ys(h)}" y2="${ys(h)}" stroke="#3d4f5e"/><text x="${L-6}" y="${ys(h)+4}" text-anchor="end" fill="#a9b8c3" font-size="11">${h/1000}k ft</text>`);
+  [30,40,50,60].forEach(t=>g+=`<text x="${xs(t)}" y="${B+16}" text-anchor="middle" fill="#a9b8c3" font-size="11">${t}°F</text>`);
+  const pts=p.map((t,i)=>[xs(t),ys(hs[i])]);
+  const inv=p[1]<p[2]||p[0]<p[1];
+  g+=`<polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="${inv?'#ff8a5c':'#8fd3ff'}" stroke-width="3" stroke-linejoin="round"/>`;
+  g+=pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="#eef2f4"/>`).join('');
+  g+=`<text x="${R-4}" y="${T+12}" text-anchor="end" fill="${inv?'#ffb08f':'#8fd3ff'}" font-size="12" font-weight="600">${inv?'Warmer above: inversion':'Colder with height: normal'}</text>`;
+  $('prof').innerHTML=g;
+}
+function show(i){
+  cur=(i+S.length)%S.length;const s=S[cur];
+  $('s1').setAttribute('stop-color',s.sky[0]);$('s2').setAttribute('stop-color',s.sky[1]);
+  op('sun',s.sun);op('moon',s.moon);op('stars',s.stars);op('clouds',s.clouds);op('rain',s.rain);op('heat',s.heat);op('drain',s.drain);op('lid',s.lid*.9);op('lidt',s.lid);op('wind',s.wind);
+  op('fogg',s.fog);$('fogg').style.transform=`translateY(${s.top}px)`;
+  $('num').textContent=`Stage ${cur+1} of ${S.length}`;$('ttl').textContent=s.t;$('txt').textContent=s.x;
+  document.querySelectorAll('#dots button').forEach((b,j)=>{if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+  prof(s.p,s.fog>.5?(s.p[1]<s.p[2]?1500:1000):0);
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+$('prev').onclick=()=>{stop();show(cur-1)};
+$('next').onclick=()=>{stop();show(cur+1)};
+$('dots').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i)}};
+$('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';show(cur+1);timer=setInterval(()=>show(cur+1),5000)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(cur+1)}if(e.key==='ArrowLeft'){stop();show(cur-1)}});
+show(0);
+}
+</script>
+</body>
+</html>
