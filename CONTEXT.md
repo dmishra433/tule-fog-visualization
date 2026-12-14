@@ -31,6 +31,9 @@ Extras: temperature-vs-height graph showing inversion; small locator map.
 - [x] 3b. Added real imagery (2026-12-14): NASA satellite section + 5 numbered pins on the cross-section linking to photo cards (array P in index.html). Images in img/, credits in img/CREDITS.md. Artifact republished with img/ files.
 - [ ] 4. Revise from feedback
 
+## Current state (2026-12-14)
+Dev is happy with v2 (cross-section + photos + satellite). Work paused here; next session starts from Dev's new requests. All changes so far were committed straight to main; use branches + PRs for future changes if Dev wants review.
+
 ## Notes for future sessions
 - Cloud env now allows commons.wikimedia.org, upload.wikimedia.org, assets.science.nasa.gov. Commons API rate-limits hard; fetch thumbs directly from upload.wikimedia.org at standard widths (e.g. 1280px) with pauses.
 - Republish the artifact with publish_files (slug b784f670-e9fe-431a-854f-90c842f7e2f1), including img/ files.
