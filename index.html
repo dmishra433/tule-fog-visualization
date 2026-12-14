@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>How tule fog forms</title>
-<meta name="claude:search" content="An interactive cross-section of California's Central Valley that steps through how tule fog forms, from a winter storm to fog trapped under a warm inversion layer and finally cleared by the next storm. Buttons and a play control move through seven stages, with a temperature-versus-height graph beside the picture. Like a weather science explainer or animated diagram.">
+<meta name="claude:search" content="An interactive cross-section of California's Central Valley that steps through how tule fog forms, from a winter storm to fog trapped under a warm inversion layer and finally cleared by the next storm. Buttons and a play control move through seven stages, with a temperature-versus-height graph beside the picture, numbered pins that open real photos of places along the way, and a NASA satellite view of the fog. Like a weather science explainer or animated diagram.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -33,6 +33,24 @@ button[aria-current=step]{background:var(--cold);color:#0f1820;border-color:var(
 #prof{display:block;width:100%;height:auto}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 .note a{color:var(--cold)}
+.places{margin-top:40px}
+.places h2,.sat h2{font:800 clamp(24px,3.4vw,34px)/1.1 Archivo,sans-serif;margin:0 0 6px}
+.places>p,.sat>p{color:var(--mute);max-width:68ch;margin:0 0 16px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--panel);border-radius:12px;overflow:hidden;scroll-margin-top:16px;outline:3px solid transparent;transition:outline-color .4s}
+.card.hi{outline-color:var(--cold)}
+.card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.card div{padding:12px 14px 14px}
+.card h3{font:800 18px/1.2 Archivo,sans-serif;margin:0 0 4px}
+.card h3 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cold);color:#0f1820;font:800 14px Inter,sans-serif;margin-right:8px;vertical-align:2px}
+.card p{margin:0 0 8px;font-size:15px}
+.cr,.cr a{font-size:13px;color:var(--mute)}
+.sat{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:860px){.sat{grid-template-columns:minmax(0,1fr)}}
+.sat img{display:block;width:100%;border-radius:12px}
+.pin{cursor:pointer}.pin circle{fill:#8fd3ff;stroke:#0f1820;stroke-width:2}.pin text{fill:#0f1820;font-weight:800;font-size:13px}
+.pin:hover circle,.pin:focus circle{fill:#fff}
+.pin:focus{outline:none}.pin:focus-visible circle{stroke:#fff;stroke-width:3}
 svg text{font-family:Inter,sans-serif}
 .t{transition:opacity 1.2s,transform 2s}
 @keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(-20px,60px)}}
@@ -101,6 +119,7 @@ svg text{font-family:Inter,sans-serif}
       <text x="500" y="378" text-anchor="middle" fill="#f4e7c9">Valley floor (near sea level)</text>
       <text x="905" y="72" text-anchor="middle">Sierra Nevada</text>
     </g>
+    <g id="pins"></g>
     <text x="990" y="430" text-anchor="end" fill="#a9b8c3" font-size="11">West to east, about 120 miles. Height exaggerated.</text>
   </svg>
   </div>
@@ -115,6 +134,21 @@ svg text{font-family:Inter,sans-serif}
     </div>
   </div>
 </div>
+
+<section class="sat">
+  <img src="img/satellite-2005.jpg" alt="Satellite photo of California with a long white band of fog filling the Central Valley between dark green Coast Ranges and the snowy Sierra Nevada" loading="lazy">
+  <div>
+    <h2>The bowl, seen from space</h2>
+    <p>Here's the real thing from a NASA satellite. The fog is the long white band filling the Central Valley, about 400 miles from end to end. Its edges follow the foot of the Coast Ranges on the left and the snowy Sierra Nevada on the right almost exactly, because the cold air can't climb out of the bowl.</p>
+    <p class="cr">Jeff Schmaltz, MODIS Land Rapid Response Team, NASA GSFC, 2005. Public domain. <a href="https://commons.wikimedia.org/wiki/File:Tule_Fog_California_-_2005.jpg">Source</a></p>
+  </div>
+</section>
+
+<section class="places">
+  <h2>Real places along the cross-section</h2>
+  <p>Tap a numbered pin on the picture above, or browse the photos below, to see what these places actually look like.</p>
+  <div class="cards" id="cards"></div>
+</section>
 
 <p class="note">Temperatures are typical illustrative values, not measurements. Science and sources: <a href="https://claude.ai/artifact/C6pro5NEDg8gQuRaZ581ca">How tule fog forms in the Central Valley</a>.</p>
 </main>
@@ -167,6 +201,18 @@ $('next').onclick=()=>{stop();show(cur+1)};
 $('dots').onclick=e=>{const b=e.target.closest('button');if(b){stop();show(+b.dataset.i)}};
 $('play').onclick=()=>{if(timer)return stop();$('play').textContent='Pause';show(cur+1);timer=setInterval(()=>show(cur+1),5000)};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();show(cur+1)}if(e.key==='ArrowLeft'){stop();show(cur-1)}});
+const P=[
+ {x:205,y:200,img:'mount-diablo',t:'Mount Diablo, Coast Ranges',d:'At 3,849 feet, this peak east of San Francisco Bay forms part of the valley\'s western wall. On fog days its summit can rise above the fog into sunshine. Shown here on a clear spring day.',c:'Gulliver Foyle, CC BY 3.0',u:'https://commons.wikimedia.org/wiki/File:Mt_Diablo_-_panoramio.jpg'},
+ {x:420,y:328,img:'valley-oakdale',t:'Valley floor near Oakdale',d:'Inside the fog, down in the San Joaquin Valley. The sky turns flat gray, trees fade out within a few hundred feet, and drivers slow to a crawl.',c:'Intothewoods29, public domain',u:'https://commons.wikimedia.org/wiki/File:Centralvalleyfog.JPG'},
+ {x:580,y:328,img:'orchard-butte',t:'Walnut orchard, Butte County',d:'Fog among bare walnut trees near the Sacramento River on New Year\'s Day 2024. Cold, foggy winters help orchards build up the chill hours they need to fruit.',c:'Frank Schulenburg, CC BY-SA 4.0',u:'https://commons.wikimedia.org/wiki/File:Orchard_in_the_fog_(2024)-L1004193.jpg'},
+ {x:760,y:262,img:'sierra-foothills',t:'Sierra Nevada foothills',d:'The lower slopes on the valley\'s eastern edge. On clear nights, cold air slides down slopes like these and pools on the valley floor below.',c:'Ken Lund, CC BY-SA 2.0',u:'https://commons.wikimedia.org/wiki/File:Foothills_of_the_Sierra_Nevada_Mountains,_California_(10753728716).jpg'},
+ {x:885,y:118,img:'sonora-pass',t:'Sonora Pass, high Sierra',d:'Up near the crest, around 9,600 feet, you are far above the fog. The valley below can sit under a white sea while the high country stays clear.',c:'Ken Lund, CC BY-SA 2.0',u:'https://commons.wikimedia.org/wiki/File:Sonora_Pass,_California_(21561384732).jpg'}
+];
+$('pins').innerHTML=P.map((p,i)=>`<g class="pin" data-i="${i}" tabindex="0" role="link" aria-label="Photo ${i+1}: ${p.t}"><circle cx="${p.x}" cy="${p.y}" r="13"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle">${i+1}</text></g>`).join('');
+$('cards').innerHTML=P.map((p,i)=>`<article class="card" id="place-${i+1}"><img src="img/${p.img}.jpg" alt="${p.t}" loading="lazy"><div><h3><b>${i+1}</b>${p.t}</h3><p>${p.d}</p><p class="cr">${p.c}. <a href="${p.u}">Source</a></p></div></article>`).join('');
+function go(i){const c=$('place-'+(i+1));c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});c.classList.add('hi');setTimeout(()=>c.classList.remove('hi'),1800)}
+$('pins').onclick=e=>{const g=e.target.closest('.pin');if(g)go(+g.dataset.i)};
+$('pins').onkeydown=e=>{const g=e.target.closest('.pin');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();go(+g.dataset.i)}};
 show(0);
 }
 </script>

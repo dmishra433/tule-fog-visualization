@@ -4,4 +4,5 @@ An interactive cross-section of California's Central Valley showing how tule fog
 
 - `index.html`: the visualization (single self-contained file; open it in a browser). Live: https://claude.ai/artifact/PfP9ZBezEJomngr7qiiR3e
 - `docs/explainer.md`: the science, with sources
+- `img/`: photos and satellite image (credits in `img/CREDITS.md`)
 - `CONTEXT.md`: project context and status; read this first when picking the work back up

@@ -28,7 +28,12 @@ Extras: temperature-vs-height graph showing inversion; small locator map.
 - [x] 1. Research + explainer
 - [x] 2. Stages sketched, approved by Dev (2026-12-13)
 - [x] 3. Build interactive cross-section (v1, 2026-12-13)
+- [x] 3b. Added real imagery (2026-12-14): NASA satellite section + 5 numbered pins on the cross-section linking to photo cards (array P in index.html). Images in img/, credits in img/CREDITS.md. Artifact republished with img/ files.
 - [ ] 4. Revise from feedback
+
+## Notes for future sessions
+- Cloud env now allows commons.wikimedia.org, upload.wikimedia.org, assets.science.nasa.gov. Commons API rate-limits hard; fetch thumbs directly from upload.wikimedia.org at standard widths (e.g. 1280px) with pauses.
+- Republish the artifact with publish_files (slug b784f670-e9fe-431a-854f-90c842f7e2f1), including img/ files.
 
 ## Open questions
 - Audience not yet stated.
